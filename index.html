@@ -789,7 +789,17 @@ html.clean #ttlT{display:flex;position:fixed;left:10px;top:6px;z-index:60;gap:2p
 }
 </style>
 </head>
-<body>
+<body><style>#pgate{position:fixed;inset:0;z-index:9999;background:#0e0d0b;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;color:#f3eee5}
+#pgate form{display:flex;flex-direction:column;align-items:center;gap:18px;width:320px;text-align:center}
+#pgate h2{font:600 22px/1.2 system-ui;letter-spacing:.04em}#pgate p{font-size:14px;color:#a59e92;margin-top:-8px}
+#pgate input{width:100%;height:48px;border-radius:10px;border:1px solid #3a3632;background:#1a1816;color:#f3eee5;padding:0 16px;font-size:16px;text-align:center;outline:none}
+#pgate input:focus{border-color:#d9be86}#pgate button{width:100%;height:48px;border-radius:10px;border:0;background:#f3eee5;color:#141210;font-weight:600;font-size:15px;cursor:pointer}
+#pgate .err{color:#e07a6a;font-size:13px;min-height:16px;margin-top:-6px}#pgate.shake form{animation:pgs .35s}@keyframes pgs{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}</style>
+<div id="pgate"><form autocomplete="off"><h2>Griffin MSI · Vignette Explorer</h2><p>Prototype preview — please enter the password</p><input type="password" placeholder="Password" autofocus><div class="err"></div><button type="submit">Enter</button></form></div>
+<script>(()=>{const K='ve-gate',H='c3b7d69c',LS=window.localStorage;const h=s=>{let x=5381;for(const c of s.trim().toLowerCase())x=((x<<5)+x+c.charCodeAt(0))>>>0;return x.toString(16).slice(-8)};
+const g=document.getElementById('pgate');
+g.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=g.querySelector('input').value;if(h(v)===H){g.remove()}else{g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');g.querySelector('.err').textContent='Incorrect password'}})})();</script>
+
 <div id="stage" role="application" aria-label="Vignette Explorer: Trailblazers">
 
   <!-- ATTRACT -->
